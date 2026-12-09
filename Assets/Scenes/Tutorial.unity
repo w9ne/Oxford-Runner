@@ -32359,7 +32359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialStep
   order: 5
   title: Slide
-  instructions: 'Hold LEFT CTRL while running to slide.
+  instructions: 'Hold C while running to slide.
 
     Slide under the low
     ceiling.'

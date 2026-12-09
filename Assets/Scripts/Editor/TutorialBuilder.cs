@@ -80,7 +80,7 @@ public static class TutorialBuilder
         Graybox.Box(course, "Tunnel_Roof", new Vector3(0f, 2.2f + 1.3f + 0.25f, 55f), new Vector3(Width, 0.5f, 10f), mats.stone);
         Graybox.Box(course, "Tunnel_Face", new Vector3(0f, 4f + 2.5f, 50.25f), new Vector3(Width, 5f, 0.5f), mats.stone);
         stations.Add(new Station { title = "Slide", zStart = 42f, zEnd = 50f, floorY = 2.2f,
-            text = "Hold LEFT CTRL while running to slide.\nSlide under the low ceiling." });
+            text = "Hold C while running to slide.\nSlide under the low ceiling." });
 
         // ---- 6. Slide jump (16 m runway, 15 m gap) -------------------------------------------
         Platform(course, "P5_SlideJumpLanding", 91f, 99f, 2.2f);
