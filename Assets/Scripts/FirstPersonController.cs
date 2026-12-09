@@ -163,7 +163,12 @@ public class FirstPersonController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Space)) jumpQueued = true;
             if (Input.GetKeyDown(KeyCode.LeftShift)) dashQueued = true;
         }
-        slideHeld = Input.GetKey(slideKey) || ForceSlideHeld;
+        // C slides everywhere. Left Ctrl only outside the browser: Ctrl+W (sliding while running forward) closes the tab.
+#if UNITY_WEBGL && !UNITY_EDITOR
+        slideHeld = Input.GetKey(KeyCode.C) || ForceSlideHeld;
+#else
+        slideHeld = Input.GetKey(KeyCode.C) || Input.GetKey(slideKey) || ForceSlideHeld;
+#endif
         ApplyLook();
     }
 

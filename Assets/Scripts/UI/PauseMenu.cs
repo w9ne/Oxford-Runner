@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Escape pauses the game: RESUME, UNSTICK SELF (back to the last checkpoint), SETTINGS (mouse sensitivity), MAIN MENU. Lives on the Player, so every
+/// Escape or P pauses the game (in the web build: P, or losing the mouse lock, since the browser keeps Escape): RESUME, UNSTICK SELF (back to the last checkpoint), SETTINGS (mouse sensitivity), MAIN MENU. Lives on the Player, so every
 /// level gets it. Time stops and gameplay ignores the mouse while it's open.
 /// </summary>
 public class PauseMenu : MonoBehaviour
@@ -27,9 +27,24 @@ public class PauseMenu : MonoBehaviour
         root.SetActive(false);
     }
 
+    private float lockedSince = -1f;   // unscaled time the mouse lock was last seen taking hold, -1 while unlocked
+
     private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape) || GameFlow.ShowingResults || GameFlow.PlayerDead) return;
+        // Lock held for a moment, then gone. The grace period skips a lock request the browser turned down.
+        bool locked = Cursor.lockState == CursorLockMode.Locked;
+        bool lockLost = !locked && lockedSince >= 0f && Time.unscaledTime - lockedSince > 0.5f;
+        if (!locked) lockedSince = -1f;
+        else if (lockedSince < 0f) lockedSince = Time.unscaledTime;
+        if (GameFlow.ShowingResults || GameFlow.PlayerDead) return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // In a browser, Escape is taken by the browser to release the mouse and may never reach the game.
+        // Losing the mouse lock mid-game pauses instead; P toggles the menu.
+        if (lockLost && !GameFlow.Paused) { Pause(); return; }
+        if (!Input.GetKeyDown(KeyCode.P)) return;
+#else
+        if (!Input.GetKeyDown(KeyCode.Escape) && !Input.GetKeyDown(KeyCode.P)) return;
+#endif
         if (!GameFlow.Paused) Pause();
         else if (settingsPanel.gameObject.activeSelf) Show(false);
         else Resume();

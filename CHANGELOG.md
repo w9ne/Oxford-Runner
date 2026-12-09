@@ -1,5 +1,14 @@
 # Oxford Runner: Development Log
 
+## 2026-12-09 (web build prep)
+
+- Slide on C everywhere. Left Ctrl still slides outside the browser; the web build drops it because Ctrl+W
+  (slide while running forward) closes the browser tab. Tutorial slide prompt now says C.
+- Pause: P toggles the pause menu too. In the web build the browser keeps Escape to release the mouse, so
+  losing the mouse lock mid-game opens the pause menu.
+- Main menu: no Exit button in the web build (a page can't quit itself).
+- Web player settings: decompression fallback on, so the compressed build loads from any static web server.
+
 ## 2026-11-25 (soft-lock fixes, cleanup, compression)
 
 - Tutorial's portal fall blocks the pause menu (`ShowingResults`): quitting mid-load could hang a second

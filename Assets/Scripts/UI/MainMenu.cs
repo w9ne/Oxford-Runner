@@ -36,8 +36,14 @@ public class MainMenu : MonoBehaviour
         title.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(5f, -5f);
         MenuUI.Rect(mainPanel, "Rule", new Vector2(-640f, 80f), new Vector2(600f, 3f), Gold);
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // A browser page can't quit itself, so the web build has no Exit button.
+        string[] names = { "Play", "Tutorial", "Leaderboard", "Settings" };
+        System.Action[] actions = { () => Show(namePanel), GameFlow.PlayTutorialOnly, OpenBoard, () => Show(settingsPanel) };
+#else
         string[] names = { "Play", "Tutorial", "Leaderboard", "Settings", "Exit" };
         System.Action[] actions = { () => Show(namePanel), GameFlow.PlayTutorialOnly, OpenBoard, () => Show(settingsPanel), GameFlow.Quit };
+#endif
         for (int i = 0; i < names.Length; i++)
             MenuUI.Button(mainPanel, names[i], new Vector2(-730f, -50f - i * 88f), actions[i], 380f);
 
